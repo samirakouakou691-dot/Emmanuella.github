@@ -1,0 +1,1580 @@
+/* ===== GP1 Suite — style.css v3.1 — Police Arial, palette douce ===== */
+
+:root {
+  --primary: #4A90D9;
+  --primary-dark: #2e6fad;
+  --secondary: #5BAD8F;
+  --accent: #D4845A;
+  --gold: #C49A3C;
+  --bg: #F0F4F8;
+  --card: #FFFFFF;
+  --text: #1C2B3A;
+  --text-muted: #5A6A7A;
+  --border: #D0DDE8;
+  --shadow: 0 8px 32px rgba(74,144,217,0.10);
+  --shadow-lg: 0 24px 64px rgba(74,144,217,0.16);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --sidebar-w: 230px;
+  --tr: 0.25s cubic-bezier(.4,0,.2,1);
+  --font-size-base: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #111820;
+  --card: #1A2330;
+  --text: #E8F0F8;
+  --text-muted: #8A9BB0;
+  --border: #253040;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: var(--font-size-base, 16px); }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: inherit;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  transition: background var(--tr), color var(--tr);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+  gap: 4px;
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 100;
+  transition: width var(--tr), background var(--tr);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.sidebar.collapsed { width: 60px; }
+.sidebar.collapsed .nav-txt,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .sidebar-footer .nav-txt { display: none; }
+.sidebar.collapsed .logo-icon { margin: 0 auto; }
+.sidebar.collapsed .sidebar-logo { justify-content: center; }
+.sidebar.collapsed .nav-item { justify-content: center; padding: 12px 0; }
+.sidebar.collapsed .collapse-btn { transform: rotate(180deg); }
+.sidebar.collapsed .nav-icon { margin: 0; }
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  min-width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px; font-weight: 800;
+  color: white;
+  box-shadow: 0 4px 12px rgba(91,75,245,0.3);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.collapse-btn {
+  margin-left: auto;
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; width: 24px; height: 24px;
+  cursor: pointer; color: var(--text-muted);
+  font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--tr); flex-shrink: 0;
+}
+.collapse-btn:hover { color: var(--primary); border-color: var(--primary); }
+
+.nav-label {
+  font-size: 10px; font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 10px 8px 4px;
+  white-space: nowrap;
+}
+
+.nav-icon { font-size: 16px; min-width: 20px; text-align: center; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer; font-size: 14px; font-weight: 500;
+  color: var(--text-muted);
+  transition: all var(--tr);
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-item:hover { background: var(--bg); color: var(--text); border-color: var(--border); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(91,75,245,0.12), rgba(0,200,160,0.06));
+  color: var(--primary); border-color: rgba(91,75,245,0.2); font-weight: 600;
+}
+
+.sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.theme-toggle {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: 13px; color: var(--text-muted);
+  transition: all var(--tr); border: 1px solid var(--border);
+  background: var(--bg);
+}
+.theme-toggle:hover { color: var(--text); }
+.toggle-switch {
+  width: 32px; height: 18px; background: var(--border);
+  border-radius: 9px; position: relative; transition: background var(--tr); margin-left: auto;
+}
+.toggle-switch::after {
+  content: ''; position: absolute; left: 2px; top: 2px;
+  width: 14px; height: 14px; background: white; border-radius: 50%;
+  transition: transform var(--tr); box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+[data-theme="dark"] .toggle-switch { background: var(--primary); }
+[data-theme="dark"] .toggle-switch::after { transform: translateX(14px); }
+
+/* ===== MAIN ===== */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1; overflow-y: auto; height: 100vh;
+  transition: margin-left var(--tr);
+}
+.main.expanded { margin-left: 60px; }
+
+/* ===== PAGES ===== */
+.page { display: none; position: relative; min-height: 100vh; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+
+.page-bg {
+  position: fixed; inset: 0;
+  background-size: cover; background-position: center;
+  background-attachment: fixed; background-repeat: no-repeat;
+  z-index: 0; pointer-events: none;
+}
+.page-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--bg); opacity: 0.82;
+  transition: opacity var(--tr);
+}
+[data-theme="dark"] .page-bg::after { opacity: 0.88; }
+
+.page-content {
+  position: relative; z-index: 1;
+  padding: 36px 40px;
+  min-height: 100vh;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.btn-back {
+  padding: 8px 16px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text-muted); font-size: 13px; cursor: pointer;
+  transition: all var(--tr); font-family: Arial, Helvetica, sans-serif;
+}
+.btn-back:hover { color: var(--text); border-color: var(--primary); }
+.page-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px; font-weight: 800; color: var(--text);
+}
+.btn-eq {
+  margin-left: auto;
+  padding: 8px 18px; border-radius: 8px;
+  border: 1.5px solid var(--primary);
+  background: rgba(91,75,245,0.08); color: var(--primary);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all var(--tr); font-family: Arial, Helvetica, sans-serif;
+}
+.btn-eq:hover { background: var(--primary); color: white; }
+
+/* ===== HOME ===== */
+.home-hero { text-align: center; margin-bottom: 44px; padding-top: 20px; }
+.home-hero h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 40px; font-weight: 800; color: var(--text);
+  margin-bottom: 12px; letter-spacing: -1px;
+}
+.home-hero h1 span { color: var(--primary); }
+.home-hero p { font-size: 16px; color: var(--text-muted); max-width: 460px; margin: 0 auto; }
+
+.tools-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+
+.tool-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  cursor: pointer; transition: all var(--tr);
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.tool-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  opacity: 0; transition: opacity var(--tr);
+}
+.tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.tool-card:hover::before { opacity: 0.05; }
+.tool-card.calc      { --c1: #5B4BF5; --c2: #9B8BFF; }
+.tool-card.devis     { --c1: #00C8A0; --c2: #5BFFD8; }
+.tool-card.temp      { --c1: #FF6B6B; --c2: #FFB347; }
+.tool-card.hist-card { --c1: #F5A623; --c2: #FFD580; }
+
+.tool-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 16px;
+  transition: transform var(--tr);
+}
+.tool-card:hover .tool-icon { transform: scale(1.1); }
+.tool-card.calc      .tool-icon { background: linear-gradient(135deg, #5B4BF5, #9B8BFF); }
+.tool-card.devis     .tool-icon { background: linear-gradient(135deg, #00C8A0, #5BFFD8); }
+.tool-card.temp      .tool-icon { background: linear-gradient(135deg, #FF6B6B, #FFB347); }
+.tool-card.hist-card .tool-icon { background: linear-gradient(135deg, #F5A623, #FFD580); }
+
+.tool-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; margin-bottom: 10px;
+  position: relative;
+}
+.tool-card.calc      .tool-badge { background: rgba(91,75,245,0.1);  color: var(--primary); }
+.tool-card.devis     .tool-badge { background: rgba(0,200,160,0.1);   color: var(--secondary); }
+.tool-card.temp      .tool-badge { background: rgba(255,107,107,0.1); color: var(--accent); }
+.tool-card.hist-card .tool-badge { background: rgba(245,166,35,0.15); color: var(--gold); }
+.tool-card h3 { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; position: relative; }
+.tool-card p  { font-size: 13px; color: var(--text-muted); line-height: 1.6; position: relative; }
+
+/* ===== CALCULATRICE ===== */
+.calc-wrapper { max-width: 400px; margin: 0 auto; }
+.calc-display {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px 20px 18px;
+  margin-bottom: 14px; box-shadow: var(--shadow); text-align: right;
+}
+.calc-expression {
+  font-size: 13px; color: var(--text-muted); min-height: 20px;
+  margin-bottom: 6px; font-family: 'Courier New', Courier, monospace; word-break: break-all;
+}
+.calc-result {
+  font-family: Arial, Helvetica, sans-serif; font-size: 46px; font-weight: 700;
+  color: var(--text); letter-spacing: -2px; word-break: break-all;
+  transition: color 0.15s;
+}
+.calc-result.error { color: var(--accent); font-size: 26px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-btn {
+  height: 60px; border: none; border-radius: var(--radius-sm);
+  font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 600;
+  cursor: pointer; transition: all var(--tr);
+  display: flex; align-items: center; justify-content: center; width: 100%;
+}
+.calc-btn:active { transform: scale(0.94); }
+.calc-btn.num    { background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.calc-btn.num:hover { border-color: var(--primary); }
+.calc-btn.op     { background: rgba(91,75,245,0.08); color: var(--primary); border: 1px solid rgba(91,75,245,0.15); }
+.calc-btn.op:hover { background: rgba(91,75,245,0.16); }
+.calc-btn.clear  { background: rgba(255,107,107,0.08); color: var(--accent); border: 1px solid rgba(255,107,107,0.15); }
+.calc-btn.clear:hover { background: rgba(255,107,107,0.16); }
+.calc-btn.del    { background: rgba(245,166,35,0.08); color: var(--gold); border: 1px solid rgba(245,166,35,0.15); }
+.calc-btn.del:hover { background: rgba(245,166,35,0.16); }
+.calc-btn.equals {
+  background: linear-gradient(135deg, var(--secondary), #00a880);
+  color: white; font-size: 22px; border: none;
+  box-shadow: 0 4px 14px rgba(0,200,160,0.3);
+}
+.calc-btn.equals:hover { box-shadow: 0 6px 20px rgba(0,200,160,0.4); }
+.calc-btn.sci { background: rgba(0,200,160,0.07); color: var(--secondary); border: 1px solid rgba(0,200,160,0.15); font-size: 15px; }
+.calc-btn.sci:hover { background: rgba(0,200,160,0.15); }
+.keyboard-hint { margin-top: 10px; text-align: center; font-size: 12px; color: var(--text-muted); }
+.kbd { display: inline-block; padding: 2px 5px; border: 1px solid var(--border); border-radius: 4px; font-size: 11px; background: var(--bg); font-family: monospace; }
+
+/* ===== HISTORIQUE (panneaux locaux) ===== */
+.global-history {
+  max-width: 400px; margin: 16px auto 0;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  max-height: 220px; overflow-y: auto;
+}
+.history-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.history-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.history-item {
+  font-size: 13px; color: var(--text-muted); padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: monospace; gap: 8px;
+}
+.history-item:last-child { border-bottom: none; }
+.h-result { color: var(--primary); font-weight: 600; }
+.h-time   { font-size: 10px; color: var(--text-muted); margin-left: 6px; font-weight: 400; }
+.hist-empty { font-size: 13px; color: var(--text-muted); text-align: center; padding: 8px 0; }
+.btn-clear-hist {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 10px;
+  font-size: 11px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--tr);
+}
+.btn-clear-hist:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== HISTORIQUE GLOBAL (page dédiée) ===== */
+.gh-filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.gh-filter {
+  padding: 8px 18px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: var(--card);
+  color: var(--text-muted); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all var(--tr);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.gh-filter:hover { border-color: var(--primary); color: var(--primary); }
+.gh-filter.active {
+  background: var(--primary); color: white; border-color: var(--primary);
+}
+
+.gh-search-bar { margin-bottom: 20px; }
+.gh-search-input {
+  width: 100%; max-width: 560px;
+  padding: 12px 18px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--card);
+  color: var(--text); font-size: 14px; font-family: Arial, Helvetica, sans-serif;
+  outline: none; transition: all var(--tr);
+}
+.gh-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(91,75,245,0.1); }
+
+.gh-list {
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 760px;
+}
+
+.gh-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all var(--tr);
+  animation: fadeIn 0.2s ease;
+}
+.gh-item:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+
+.gh-badge {
+  flex-shrink: 0;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.gh-badge.calc  { background: rgba(91,75,245,0.12);  color: var(--primary); }
+.gh-badge.devis { background: rgba(0,200,160,0.12);   color: var(--secondary); }
+.gh-badge.temp  { background: rgba(255,107,107,0.12); color: var(--accent); }
+
+.gh-content { flex: 1; min-width: 0; }
+.gh-expr    { font-size: 14px; font-weight: 500; color: var(--text); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-result  { font-size: 13px; color: var(--primary); font-weight: 700; margin-top: 2px; }
+.gh-time    { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.gh-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.gh-btn {
+  padding: 6px 12px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--bg);
+  font-size: 12px; cursor: pointer; transition: all var(--tr);
+  font-family: Arial, Helvetica, sans-serif; color: var(--text-muted);
+}
+.gh-btn:hover { border-color: var(--primary); color: var(--primary); }
+.gh-btn.delete:hover { border-color: var(--accent); color: var(--accent); }
+
+.gh-empty {
+  text-align: center; padding: 48px 24px;
+  background: var(--card); border: 1px dashed var(--border);
+  border-radius: var(--radius); color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ===== MODAL ÉDITION ===== */
+.edit-form { display: flex; flex-direction: column; gap: 6px; }
+
+/* ===== CONVERTISSEURS ===== */
+.converter-wrapper { max-width: 540px; margin: 0 auto; }
+.conv-card, .temp-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+}
+.conv-field { margin-bottom: 18px; }
+.conv-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+.conv-input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text);
+  font-size: 17px; font-family: Arial, Helvetica, sans-serif; font-weight: 600;
+  outline: none; transition: all var(--tr);
+}
+.conv-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(91,75,245,0.1); }
+.conv-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; margin-bottom: 20px; }
+.conv-select-wrap { position: relative; }
+.conv-select {
+  width: 100%; padding: 12px 36px 12px 14px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text);
+  font-size: 14px; font-family: Arial, Helvetica, sans-serif; font-weight: 500;
+  outline: none; appearance: none; cursor: pointer; transition: all var(--tr);
+}
+.conv-select:focus { border-color: var(--primary); }
+.conv-select-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 11px; }
+.btn-swap {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--card);
+  color: var(--primary); font-size: 16px; cursor: pointer;
+  transition: all var(--tr); display: flex; align-items: center; justify-content: center; align-self: center;
+}
+.btn-swap:hover { background: var(--primary); color: white; border-color: var(--primary); transform: rotate(180deg); }
+.btn-convert {
+  width: 100%; padding: 15px; border-radius: var(--radius-sm); border: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all var(--tr);
+  box-shadow: 0 4px 14px rgba(91,75,245,0.3); letter-spacing: 0.5px;
+}
+.btn-convert:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(91,75,245,0.4); }
+.btn-convert-temp {
+  width: 100%; padding: 15px; border-radius: var(--radius-sm); border: none;
+  background: linear-gradient(135deg, var(--accent), #ff8e53);
+  color: white; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all var(--tr);
+  box-shadow: 0 4px 14px rgba(255,107,107,0.3); margin-top: 4px;
+}
+.btn-convert-temp:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,107,107,0.4); }
+.conv-result-box {
+  margin-top: 20px; padding: 20px;
+  background: linear-gradient(135deg, rgba(91,75,245,0.06), rgba(0,200,160,0.06));
+  border: 1px solid rgba(91,75,245,0.15); border-radius: var(--radius-sm);
+  text-align: center; display: none;
+}
+.conv-result-box.show, .temp-result-box.show { display: block; animation: fadeIn 0.3s ease; }
+.temp-result-box {
+  margin-top: 20px; padding: 20px;
+  background: linear-gradient(135deg, rgba(255,107,107,0.06), rgba(255,179,71,0.06));
+  border: 1px solid rgba(255,107,107,0.2); border-radius: var(--radius-sm);
+  text-align: center; display: none;
+}
+.conv-result-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.conv-result-value { font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+.temp-result-value { font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+.conv-result-sub { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+.rate-info { margin-top: 8px; font-size: 12px; color: var(--text-muted); padding: 8px 14px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+.popular-conversions { margin-top: 20px; }
+.popular-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.popular-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.popular-chip {
+  padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); font-size: 13px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--tr); text-align: center;
+}
+.popular-chip:hover { border-color: var(--secondary); color: var(--secondary); background: rgba(0,200,160,0.05); }
+
+/* ===== TEMPÉRATURE ===== */
+.temp-all-results { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.temp-unit-card { padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); text-align: center; transition: all var(--tr); }
+.temp-unit-card.highlight { border-color: var(--accent); background: rgba(255,107,107,0.04); }
+.temp-unit-name { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.temp-unit-val { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; color: var(--text); }
+.temp-unit-card.highlight .temp-unit-val { color: var(--accent); }
+.temp-gauge { margin-top: 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.gauge-label { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.gauge-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #3B82F6 0%, #22D3EE 20%, #4ADE80 40%, #FACC15 60%, #F97316 80%, #EF4444 100%); position: relative; margin: 10px 0; }
+.gauge-cursor { position: absolute; top: -5px; width: 20px; height: 20px; background: white; border: 3px solid var(--accent); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 2px 8px rgba(0,0,0,0.2); transition: left 0.4s ease; }
+.gauge-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+/* ===== MÉTÉO LOCALE ===== */
+.weather-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px;
+  box-shadow: var(--shadow); margin-bottom: 20px;
+  max-width: 540px;
+}
+.weather-loading { font-size: 14px; color: var(--text-muted); text-align: center; }
+.weather-data { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.weather-left  { display: flex; flex-direction: column; }
+.weather-right { display: flex; flex-direction: column; text-align: right; }
+
+.weather-temp { font-family: Arial, Helvetica, sans-serif; font-size: 36px; font-weight: 800; color: var(--accent); }
+.weather-desc { font-size: 14px; color: var(--text-muted); margin-top: 2px; text-transform: capitalize; }
+.weather-loc  { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+.weather-detail { font-size: 12px; color: var(--text-muted); }
+
+/* ===== PARAMÈTRES ===== */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
+.settings-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.settings-section-title { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 18px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.settings-row:last-child { border-bottom: none; }
+.settings-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.settings-sub   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.settings-val   { font-size: 12px; color: var(--text-muted); text-align: right; }
+.toggle-pill {
+  width: 44px; height: 24px; background: var(--border);
+  border-radius: 12px; position: relative; cursor: pointer;
+  transition: background var(--tr); flex-shrink: 0;
+}
+.toggle-pill.active { background: var(--primary); }
+.pill-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; background: white; border-radius: 50%;
+  transition: transform var(--tr); box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle-pill.active .pill-knob { transform: translateX(20px); }
+.color-picker-row { display: flex; gap: 8px; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all var(--tr); }
+.color-dot:hover, .color-dot.active { border-color: var(--text); transform: scale(1.15); }
+.settings-select {
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif; outline: none; cursor: pointer;
+}
+.btn-danger {
+  padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent);
+  background: rgba(255,107,107,0.08); color: var(--accent);
+  font-size: 12px; cursor: pointer; transition: all var(--tr);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.btn-danger:hover { background: var(--accent); color: white; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 999;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; width: 90%; max-width: 460px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.modal-header h3 { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; }
+.modal-close { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--text-muted); padding: 4px 8px; border-radius: 6px; transition: all var(--tr); }
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.eq-btns { display: flex; flex-direction: column; gap: 10px; }
+.eq-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; transition: all var(--tr); text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.eq-btn:hover { border-color: var(--primary); background: rgba(91,75,245,0.06); }
+.eq-deg  { font-size: 14px; font-weight: 600; color: var(--text); }
+.eq-form { font-size: 12px; color: var(--text-muted); font-family: monospace; }
+
+/* ===== RESPONSIVE ===== */
+/* ================================================================
+   RESPONSIVE COMPLET — Tous appareils
+   Breakpoints :
+     < 480px  → très petit mobile (téléphone compact)
+     480–768px → mobile standard / grande phablet
+     768–1024px → tablette portrait
+     1024–1200px → tablette paysage / petit laptop
+     > 1200px → desktop (comportement par défaut)
+================================================================ */
+
+/* ── Tablette portrait (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 190px; }
+
+  .home-hero h1 { font-size: 32px; }
+  .tools-grid   { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .settings-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .calc-wrapper { max-width: 100% !important; }
+  .calc-grid-sci { grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .calc-grid-sci .calc-btn.sci { height: 38px; font-size: 11px; }
+  .calc-btn.num, .calc-btn.op, .calc-btn.equals,
+  .calc-btn.clear, .calc-btn.del { height: 54px; font-size: 18px; }
+  .converter-wrapper { max-width: 100%; }
+  .page-content { padding: 24px 28px; }
+}
+
+/* ── Mobile large / tablette portrait étroite (≤ 768px) ── */
+@media (max-width: 768px) {
+
+  /* === LAYOUT GLOBAL === */
+  body { flex-direction: column; overflow: auto; }
+
+  /* Sidebar devient une barre de navigation en bas de l'écran */
+  .sidebar {
+    position: fixed;
+    left: 0; bottom: 0; top: auto;
+    width: 100% !important;
+    flex-direction: row;
+    padding: 6px 4px;
+    border-right: none;
+    border-top: 1.5px solid var(--border);
+    height: 62px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    z-index: 200;
+    gap: 0;
+    justify-content: space-around;
+    background: var(--card);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.10);
+  }
+
+  /* Masquer les éléments inutiles dans la nav mobile */
+  .sidebar-logo,
+  .nav-label,
+  .sidebar-footer,
+  .collapse-btn { display: none !important; }
+
+  /* Items de navigation horizontaux */
+  .nav-item {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 9px;
+    padding: 4px 6px;
+    justify-content: center;
+    align-items: center;
+    min-width: 52px;
+    border-radius: 10px;
+    border-left: none;
+  }
+  .nav-item.active {
+    border-left: none;
+    border-bottom: 2.5px solid var(--primary);
+    background: rgba(74,144,217,0.08);
+  }
+  .nav-icon { font-size: 18px; margin: 0; }
+  .nav-txt  { display: block !important; font-size: 8px; text-align: center; }
+
+  /* Zone principale */
+  .main, .main.expanded {
+    margin-left: 0 !important;
+    margin-bottom: 62px;
+    width: 100%;
+    overflow-y: auto;
+    height: calc(100vh - 62px);
+  }
+
+  /* === PAGES === */
+  .page-content { padding: 14px 12px 20px; }
+
+  /* === ACCUEIL === */
+  .home-hero { text-align: center; margin-bottom: 20px; }
+  .home-hero h1 { font-size: 28px; }
+  .home-hero p  { font-size: 14px; }
+  .tools-grid   { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tool-card    { padding: 16px 12px; }
+  .tool-card h3 { font-size: 13px; }
+  .tool-card p  { font-size: 11px; display: none; }
+  .tool-icon    { font-size: 28px; margin-bottom: 6px; }
+  .tool-badge   { font-size: 10px; padding: 2px 8px; }
+
+  /* === TOPBAR === */
+  .topbar { margin-bottom: 12px; gap: 8px; }
+  .topbar h2 { font-size: 15px; }
+  .btn-back  { font-size: 12px; padding: 6px 12px; }
+
+  /* === CALCULATRICE === */
+  .calc-wrapper { max-width: 100% !important; padding: 0; }
+
+  .calc-display {
+    padding: 10px 12px;
+    min-height: 80px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .calc-result { font-size: 30px; }
+  .calc-expression { font-size: 11px; }
+  .calc-mode-row { gap: 6px; margin-bottom: 6px; }
+  .calc-mode-btn { padding: 3px 10px; font-size: 10px; }
+  .calc-kb-hint  { font-size: 9px; }
+
+  /* Grille scientifique : 4 colonnes sur mobile */
+  .calc-grid-sci {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .calc-grid-sci .calc-btn.sci {
+    height: 34px;
+    font-size: 10px;
+    border-radius: 7px;
+  }
+
+  /* Clavier numérique */
+  .calc-grid { gap: 5px; }
+  .calc-btn.num,
+  .calc-btn.op,
+  .calc-btn.equals,
+  .calc-btn.clear,
+  .calc-btn.del { height: 52px; font-size: 20px; border-radius: 10px; }
+  .calc-btn.zero-btn { border-radius: 26px; padding-left: 16px; }
+
+  /* Historique calculatrice */
+  .global-history { margin-top: 14px; }
+  .history-title-row { margin-bottom: 8px; }
+
+  /* === DEVISES === */
+  .converter-wrapper { max-width: 100%; gap: 14px; }
+  .conv-card { padding: 16px; border-radius: 14px; }
+  .conv-row  { gap: 8px; }
+  .conv-row > div { flex: 1; }
+  .btn-swap  { align-self: flex-end; margin-bottom: 2px; width: 36px; height: 36px; font-size: 16px; }
+  .conv-input { font-size: 16px; padding: 10px 12px; }
+  .conv-select { font-size: 12px; padding: 8px 10px; }
+  .popular-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .popular-chip { font-size: 11px; padding: 6px 4px; }
+  .rate-status-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .conv-result-value { font-size: 28px; }
+
+  /* === TEMPÉRATURE === */
+  .weather-card { padding: 12px; margin-bottom: 12px; }
+  .weather-temp { font-size: 32px; }
+  .temp-card    { padding: 16px; }
+  .temp-all-results { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .temp-result-value { font-size: 28px; }
+
+  /* === HISTORIQUE GLOBAL === */
+  .gh-filter-bar { gap: 6px; flex-wrap: wrap; }
+  .gh-filter     { font-size: 12px; padding: 6px 12px; }
+  .gh-search-input { font-size: 14px; padding: 10px 14px; }
+  .gh-item       { flex-wrap: wrap; gap: 6px; padding: 10px; }
+  .gh-content    { min-width: 0; width: 100%; }
+  .gh-actions    { width: 100%; justify-content: flex-end; }
+  .gh-expr       { font-size: 13px; }
+  .gh-result     { font-size: 12px; }
+
+  /* === PARAMÈTRES === */
+  .settings-grid { grid-template-columns: 1fr; gap: 12px; }
+  .settings-card { padding: 16px; }
+  .settings-row  { flex-wrap: wrap; gap: 8px; }
+  .settings-row > div:first-child { flex: 1; min-width: 160px; }
+  .color-picker-row { flex-wrap: wrap; gap: 6px; }
+  .color-dot { width: 26px; height: 26px; }
+
+  /* === MODAL === */
+  .modal { width: 95% !important; max-width: 95% !important; padding: 20px 16px; }
+}
+
+/* ── Petit mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+
+  /* Layout */
+  .page-content { padding: 10px 10px 16px; }
+
+  /* Accueil */
+  .home-hero h1 { font-size: 24px; }
+  .tools-grid   { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tool-card    { padding: 12px 10px; }
+  .tool-card h3 { font-size: 12px; }
+
+  /* Nav mobile */
+  .sidebar { height: 56px; padding: 4px 2px; }
+  .main, .main.expanded { margin-bottom: 56px; height: calc(100vh - 56px); }
+  .nav-item  { min-width: 44px; padding: 3px 4px; }
+  .nav-icon  { font-size: 16px; }
+  .nav-txt   { font-size: 7px; }
+
+  /* Topbar */
+  .topbar h2 { font-size: 13px; }
+  .btn-back  { font-size: 11px; padding: 5px 10px; }
+
+  /* Calculatrice — grille 4 colonnes compacte */
+  .calc-grid-sci { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .calc-grid-sci .calc-btn.sci { height: 30px; font-size: 9px; }
+  .calc-btn.num,
+  .calc-btn.op,
+  .calc-btn.equals,
+  .calc-btn.clear,
+  .calc-btn.del { height: 46px; font-size: 18px; }
+  .calc-result   { font-size: 26px; }
+  .calc-display  { min-height: 70px; padding: 8px 10px; }
+
+  /* Devises */
+  .conv-row      { flex-direction: column; gap: 10px; }
+  .btn-swap      { width: 100%; height: 34px; }
+  .popular-grid  { grid-template-columns: repeat(2, 1fr); }
+  .conv-result-value { font-size: 24px; }
+
+  /* Température */
+  .temp-all-results { grid-template-columns: 1fr 1fr; }
+  .temp-result-value { font-size: 24px; }
+
+  /* Paramètres */
+  .settings-label { font-size: 13px; }
+  .settings-sub   { font-size: 11px; }
+  .toggle-pill    { min-width: 46px; }
+
+  /* Historique */
+  .gh-filter { font-size: 11px; padding: 5px 10px; }
+}
+
+/* ── Très petit écran (≤ 360px) ── */
+@media (max-width: 360px) {
+  .calc-grid-sci .calc-btn.sci { height: 28px; font-size: 8.5px; }
+  .calc-btn.num,
+  .calc-btn.op,
+  .calc-btn.equals,
+  .calc-btn.clear,
+  .calc-btn.del { height: 42px; font-size: 16px; }
+  .calc-result  { font-size: 22px; }
+  .tools-grid   { grid-template-columns: 1fr; }
+  .tool-card p  { display: none; }
+  .popular-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Orientation paysage sur mobile (height < 500px) ── */
+@media (max-height: 500px) and (max-width: 900px) {
+  .sidebar { height: 50px; }
+  .main, .main.expanded { margin-bottom: 50px; height: calc(100vh - 50px); }
+  .calc-display { min-height: 60px; }
+  .calc-grid-sci .calc-btn.sci { height: 28px; }
+  .calc-btn.num,
+  .calc-btn.op,
+  .calc-btn.equals,
+  .calc-btn.clear,
+  .calc-btn.del { height: 40px; font-size: 16px; }
+  .page-content { padding: 8px 10px; }
+  .home-hero    { margin-bottom: 10px; }
+}
+
+/* ===== HISTORIQUE LOCAL — entrées cliquables v4.0 ===== */
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background var(--tr), transform var(--tr);
+}
+.history-item:last-child { border-bottom: none; }
+
+.history-item.clickable {
+  cursor: pointer;
+}
+.history-item.clickable:hover {
+  background: rgba(91,75,245,0.07);
+  transform: translateX(3px);
+}
+.history-item.clickable:hover .h-expr {
+  color: var(--primary);
+}
+
+.hi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.h-expr {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--tr);
+}
+.h-result {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+  font-family: monospace;
+}
+.hi-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.h-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+.hi-edit, .hi-del {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all var(--tr);
+  color: var(--text-muted);
+}
+.hi-edit:hover { opacity: 1; border-color: var(--primary); color: var(--primary); }
+.hi-del:hover  { opacity: 1; border-color: var(--accent);  color: var(--accent); }
+
+/* ===== FLASH RELOAD — animation quand un calcul est rechargé ===== */
+@keyframes flashReload {
+  0%   { box-shadow: 0 0 0 0 rgba(91,75,245,0.6); background: rgba(91,75,245,0.08); }
+  50%  { box-shadow: 0 0 0 8px rgba(91,75,245,0.0); background: rgba(91,75,245,0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(91,75,245,0.0); background: transparent; }
+}
+.flash-reload {
+  animation: flashReload 0.8s ease-out;
+}
+
+/* ===== HISTORIQUE GLOBAL — badge modifié ===== */
+.gh-edited {
+  font-size: 10px;
+  color: var(--gold);
+  margin-left: 6px;
+}
+
+/* ===== HISTORIQUE GLOBAL — item cliquable ===== */
+.gh-item {
+  cursor: pointer;
+}
+.gh-item:hover .gh-expr {
+  color: var(--primary);
+}
+
+/* ================================================================
+   CALCULATRICE SCIENTIFIQUE — Styles additionnels
+================================================================ */
+
+/* Élargir le wrapper pour accueillir la grille scientifique */
+.calc-wrapper { max-width: 520px !important; }
+
+/* Ligne mode DEG/RAD + indicateur mémoire */
+.calc-mode-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.calc-mode-btn {
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: all var(--tr);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.calc-mode-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.calc-mem-label {
+  margin-left: auto;
+  background: var(--secondary);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+/* Grille scientifique 6 colonnes */
+.calc-grid-sci {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.calc-grid-sci .calc-btn.sci {
+  height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Bouton 0 élargi */
+.calc-btn.zero-btn {
+  grid-column: span 2;
+  border-radius: var(--radius-sm);
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+
+/* ================================================================
+   IMAGES DE FOND SVG — 6 pages, visibles mode clair ET sombre
+   Technique : SVG encodé base64, opacité via ::after adaptatif
+================================================================ */
+
+/* Le ::after crée un voile léger sur le fond pour lisibilité du contenu */
+.page-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--bg);
+  opacity: 0.72;
+  transition: opacity var(--tr);
+}
+[data-theme="dark"] .page-bg::after { opacity: 0.78; }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE ACCUEIL — Les 3 outils en illustration panoramique
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-home {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><defs><linearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%234A90D9' stop-opacity='0.12'/><stop offset='100%25' stop-color='%235BAD8F' stop-opacity='0.08'/></linearGradient><linearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%235BAD8F' stop-opacity='0.12'/><stop offset='100%25' stop-color='%234A90D9' stop-opacity='0.06'/></linearGradient><linearGradient id='g3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23D4845A' stop-opacity='0.12'/><stop offset='100%25' stop-color='%23C49A3C' stop-opacity='0.07'/></linearGradient></defs><!-- Fond dégradé global --><rect width='1200' height='700' fill='url(%23g1)' opacity='0.4'/><!-- Cercles décoratifs arrière-plan --><circle cx='100' cy='100' r='180' fill='%234A90D9' fill-opacity='0.05'/><circle cx='1100' cy='600' r='220' fill='%235BAD8F' fill-opacity='0.05'/><circle cx='600' cy='680' r='150' fill='%23D4845A' fill-opacity='0.04'/><!-- == CALCULATRICE SCIENTIFIQUE (gauche) == --><rect x='60' y='100' width='260' height='400' rx='22' fill='%234A90D9' fill-opacity='0.10' stroke='%234A90D9' stroke-opacity='0.35' stroke-width='2'/><rect x='80' y='120' width='220' height='70' rx='10' fill='%234A90D9' fill-opacity='0.18'/><text x='294' y='168' text-anchor='end' font-size='32' font-family='monospace' font-weight='bold' fill='%234A90D9' fill-opacity='0.55'>3.14159</text><text x='86' y='152' font-size='11' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>sin  cos  tan  log</text><!-- Rangée boutons sci --><rect x='80' y='204' width='46' height='22' rx='5' fill='%234A90D9' fill-opacity='0.18'/><rect x='132' y='204' width='46' height='22' rx='5' fill='%234A90D9' fill-opacity='0.18'/><rect x='184' y='204' width='46' height='22' rx='5' fill='%234A90D9' fill-opacity='0.18'/><rect x='236' y='204' width='44' height='22' rx='5' fill='%234A90D9' fill-opacity='0.18'/><text x='103' y='220' text-anchor='middle' font-size='10' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>sin</text><text x='155' y='220' text-anchor='middle' font-size='10' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>cos</text><text x='207' y='220' text-anchor='middle' font-size='10' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>tan</text><text x='258' y='220' text-anchor='middle' font-size='10' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>log</text><!-- Grille chiffres 4x4 --><rect x='80' y='234' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='132' y='234' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='184' y='234' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='236' y='234' width='44' height='34' rx='7' fill='%235BAD8F' fill-opacity='0.22'/><text x='103' y='257' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>7</text><text x='155' y='257' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>8</text><text x='207' y='257' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>9</text><text x='258' y='257' text-anchor='middle' font-size='18' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>÷</text><rect x='80' y='274' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='132' y='274' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='184' y='274' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='236' y='274' width='44' height='34' rx='7' fill='%235BAD8F' fill-opacity='0.22'/><text x='103' y='297' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>4</text><text x='155' y='297' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>5</text><text x='207' y='297' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>6</text><text x='258' y='297' text-anchor='middle' font-size='18' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>×</text><rect x='80' y='314' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='132' y='314' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='184' y='314' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='236' y='314' width='44' height='34' rx='7' fill='%235BAD8F' fill-opacity='0.22'/><text x='103' y='337' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>1</text><text x='155' y='337' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>2</text><text x='207' y='337' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>3</text><text x='258' y='337' text-anchor='middle' font-size='18' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>−</text><rect x='80' y='354' width='100' height='34' rx='17' fill='%234A90D9' fill-opacity='0.13'/><rect x='184' y='354' width='46' height='34' rx='7' fill='%234A90D9' fill-opacity='0.13'/><rect x='236' y='354' width='44' height='74' rx='7' fill='%235BAD8F' fill-opacity='0.30'/><text x='130' y='377' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>0</text><text x='207' y='377' text-anchor='middle' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>.</text><text x='258' y='398' text-anchor='middle' font-size='26' font-family='monospace' fill='%235BAD8F' fill-opacity='0.65'>=</text><text x='80' y='455' font-size='11' font-family='Arial' fill='%234A90D9' fill-opacity='0.40'>Calculatrice Scientifique</text><!-- == CONVERTISSEUR DEVISES (centre) == --><rect x='430' y='80' width='320' height='300' rx='22' fill='%235BAD8F' fill-opacity='0.10' stroke='%235BAD8F' stroke-opacity='0.30' stroke-width='2'/><text x='590' y='130' text-anchor='middle' font-size='20' font-family='Arial' font-weight='bold' fill='%235BAD8F' fill-opacity='0.55'>Convertisseur de Devises</text><!-- Billet euro --><rect x='450' y='148' width='280' height='80' rx='10' fill='%235BAD8F' fill-opacity='0.12' stroke='%235BAD8F' stroke-opacity='0.25' stroke-width='1.5'/><text x='590' y='183' text-anchor='middle' font-size='28' font-family='monospace' font-weight='bold' fill='%235BAD8F' fill-opacity='0.55'>€ 1.00</text><text x='590' y='210' text-anchor='middle' font-size='14' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>EURO</text><!-- Flèche échange --><text x='590' y='255' text-anchor='middle' font-size='36' font-family='sans-serif' fill='%235BAD8F' fill-opacity='0.45'>⇅</text><!-- Billet XOF --><rect x='450' y='268' width='280' height='80' rx='10' fill='%235BAD8F' fill-opacity='0.08' stroke='%235BAD8F' stroke-opacity='0.20' stroke-width='1.5'/><text x='590' y='303' text-anchor='middle' font-size='24' font-family='monospace' font-weight='bold' fill='%235BAD8F' fill-opacity='0.45'>655.96 XOF</text><text x='590' y='330' text-anchor='middle' font-size='13' font-family='monospace' fill='%235BAD8F' fill-opacity='0.35'>Franc CFA BCEAO</text><!-- Drapeaux décoratifs --><text x='462' y='176' font-size='22'>🇪🇺</text><text x='462' y='296' font-size='22'>🇨🇮</text><text x='430' y='390' font-size='12' font-family='Arial' fill='%235BAD8F' fill-opacity='0.45'>USD · GBP · JPY · MAD · DZD · NGN...</text><!-- == CONVERTISSEUR TEMPÉRATURE (droite) == --><rect x='870' y='60' width='290' height='480' rx='22' fill='%23D4845A' fill-opacity='0.10' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><text x='1015' y='105' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold' fill='%23D4845A' fill-opacity='0.55'>Température</text><!-- Thermomètre stylisé --><rect x='1000' y='120' width='30' height='200' rx='15' fill='none' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><rect x='1000' y='240' width='30' height='80' rx='15' fill='%23D4845A' fill-opacity='0.25'/><circle cx='1015' cy='335' r='22' fill='%23D4845A' fill-opacity='0.30' stroke='%23D4845A' stroke-opacity='0.35' stroke-width='2'/><text x='1015' y='342' text-anchor='middle' font-size='14' font-family='monospace' fill='%23D4845A' fill-opacity='0.65'>37°</text><!-- Graduations --><line x1='1030' y1='140' x2='1048' y2='140' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='1.5'/><line x1='1030' y1='165' x2='1044' y2='165' stroke='%23D4845A' stroke-opacity='0.22' stroke-width='1'/><line x1='1030' y1='190' x2='1048' y2='190' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='1.5'/><line x1='1030' y1='215' x2='1044' y2='215' stroke='%23D4845A' stroke-opacity='0.22' stroke-width='1'/><line x1='1030' y1='240' x2='1048' y2='240' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='1.5'/><text x='1052' y='145' font-size='11' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>100°C</text><text x='1052' y='195' font-size='11' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>50°C</text><text x='1052' y='245' font-size='11' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>0°C</text><!-- Conversions listées --><rect x='890' y='380' width='250' height='30' rx='7' fill='%23D4845A' fill-opacity='0.10'/><text x='900' y='400' font-size='13' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>100°C = 212.00°F</text><rect x='890' y='418' width='250' height='30' rx='7' fill='%23D4845A' fill-opacity='0.08'/><text x='900' y='438' font-size='13' font-family='monospace' fill='%23D4845A' fill-opacity='0.45'>100°C = 373.15 K</text><rect x='890' y='456' width='250' height='30' rx='7' fill='%23D4845A' fill-opacity='0.06'/><text x='900' y='476' font-size='13' font-family='monospace' fill='%23D4845A' fill-opacity='0.40'>100°C = 671.67°R</text></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE CALCULATRICE — Calculatrice scientifique grande taille
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-calc {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><defs><linearGradient id='gc' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%234A90D9' stop-opacity='0.10'/><stop offset='100%25' stop-color='%238B7CC8' stop-opacity='0.06'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23gc)'/><circle cx='950' cy='150' r='300' fill='%234A90D9' fill-opacity='0.04'/><circle cx='200' cy='650' r='200' fill='%238B7CC8' fill-opacity='0.04'/><!-- Grande calculatrice droite --><rect x='680' y='40' width='460' height='680' rx='30' fill='%234A90D9' fill-opacity='0.07' stroke='%234A90D9' stroke-opacity='0.22' stroke-width='2.5'/><!-- Écran --><rect x='706' y='62' width='408' height='110' rx='14' fill='%234A90D9' fill-opacity='0.14'/><text x='1106' y='118' text-anchor='end' font-size='42' font-family='monospace' font-weight='300' fill='%234A90D9' fill-opacity='0.50'>3.14159265</text><text x='712' y='96' font-size='13' font-family='monospace' fill='%234A90D9' fill-opacity='0.35'>DEG    sin(45°) =</text><text x='1100' y='160' text-anchor='end' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.30'>0.7071067812</text><!-- Rangée sci --><rect x='706' y='186' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><rect x='772' y='186' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><rect x='838' y='186' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><rect x='904' y='186' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><rect x='970' y='186' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><rect x='1036' y='186' width='78' height='28' rx='7' fill='%234A90D9' fill-opacity='0.14'/><text x='736' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>sin</text><text x='802' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>cos</text><text x='868' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>tan</text><text x='934' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>log</text><text x='1000' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>ln</text><text x='1075' y='205' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>sin⁻¹</text><!-- Rangée 2 sci --><rect x='706' y='220' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><rect x='772' y='220' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><rect x='838' y='220' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><rect x='904' y='220' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><rect x='970' y='220' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><rect x='1036' y='220' width='78' height='28' rx='7' fill='%234A90D9' fill-opacity='0.11'/><text x='736' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>√x</text><text x='802' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>∛x</text><text x='868' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>x²</text><text x='934' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>x³</text><text x='1000' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>xʸ</text><text x='1075' y='239' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>1/x</text><!-- Rangée 3 sci --><rect x='706' y='254' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.09'/><rect x='772' y='254' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.09'/><rect x='838' y='254' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.09'/><rect x='904' y='254' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.09'/><rect x='970' y='254' width='60' height='28' rx='7' fill='%234A90D9' fill-opacity='0.09'/><rect x='1036' y='254' width='78' height='28' rx='7' fill='%238B7CC8' fill-opacity='0.18'/><text x='736' y='273' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>eˣ</text><text x='802' y='273' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>10ˣ</text><text x='868' y='273' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>n!</text><text x='934' y='273' text-anchor='middle' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>|x|</text><text x='1000' y='273' text-anchor='middle' font-size='13' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>π</text><text x='1075' y='273' text-anchor='middle' font-size='12' font-family='monospace' fill='%238B7CC8' fill-opacity='0.55'>MS MR</text><!-- Touches numériques 4 rangées --><rect x='706' y='296' width='96' height='50' rx='10' fill='%23D4845A' fill-opacity='0.22'/><rect x='808' y='296' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.13'/><rect x='874' y='296' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.13'/><rect x='940' y='296' width='174' height='50' rx='10' fill='%235BAD8F' fill-opacity='0.22'/><text x='754' y='329' text-anchor='middle' font-size='16' font-family='monospace' fill='%23D4845A' fill-opacity='0.65'>AC</text><text x='838' y='329' text-anchor='middle' font-size='20' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>⌫</text><text x='904' y='329' text-anchor='middle' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>+/−</text><text x='1027' y='329' text-anchor='middle' font-size='22' font-family='monospace' fill='%235BAD8F' fill-opacity='0.65'>÷</text><rect x='706' y='352' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='772' y='352' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='838' y='352' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='904' y='352' width='210' height='50' rx='10' fill='%235BAD8F' fill-opacity='0.20'/><text x='736' y='385' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>7</text><text x='802' y='385' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>8</text><text x='868' y='385' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>9</text><text x='1009' y='385' text-anchor='middle' font-size='22' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>×</text><rect x='706' y='408' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='772' y='408' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='838' y='408' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='904' y='408' width='210' height='50' rx='10' fill='%235BAD8F' fill-opacity='0.20'/><text x='736' y='441' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>4</text><text x='802' y='441' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>5</text><text x='868' y='441' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>6</text><text x='1009' y='441' text-anchor='middle' font-size='22' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>−</text><rect x='706' y='464' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='772' y='464' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='838' y='464' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='904' y='464' width='210' height='50' rx='10' fill='%235BAD8F' fill-opacity='0.20'/><text x='736' y='497' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>1</text><text x='802' y='497' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>2</text><text x='868' y='497' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>3</text><text x='1009' y='497' text-anchor='middle' font-size='22' font-family='monospace' fill='%235BAD8F' fill-opacity='0.60'>+</text><rect x='706' y='520' width='126' height='50' rx='25' fill='%234A90D9' fill-opacity='0.12'/><rect x='838' y='520' width='60' height='50' rx='10' fill='%234A90D9' fill-opacity='0.12'/><rect x='904' y='520' width='210' height='110' rx='10' fill='%235BAD8F' fill-opacity='0.30'/><text x='769' y='553' text-anchor='middle' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>0</text><text x='868' y='553' text-anchor='middle' font-size='18' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>.</text><text x='1009' y='590' text-anchor='middle' font-size='38' font-family='monospace' fill='%235BAD8F' fill-opacity='0.65'>=</text><!-- Formules mathématiques flottantes gauche --><text x='80' y='120' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.18'>∫f(x)dx</text><text x='120' y='200' font-size='18' font-family='monospace' fill='%238B7CC8' fill-opacity='0.15'>e^(iπ)+1=0</text><text x='60' y='300' font-size='26' font-family='monospace' fill='%234A90D9' fill-opacity='0.12'>π ≈ 3.14159</text><text x='140' y='400' font-size='20' font-family='monospace' fill='%235BAD8F' fill-opacity='0.14'>√2 ≈ 1.4142</text><text x='80' y='480' font-size='16' font-family='monospace' fill='%238B7CC8' fill-opacity='0.14'>log₁₀(100)=2</text><text x='100' y='560' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.12'>sin²+cos²=1</text><text x='200' y='640' font-size='18' font-family='monospace' fill='%235BAD8F' fill-opacity='0.12'>n! = n×(n-1)!</text></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE DEVISES — Billets, symboles monétaires, carte du monde
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-devis {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><defs><linearGradient id='gd' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%235BAD8F' stop-opacity='0.10'/><stop offset='100%25' stop-color='%234A90D9' stop-opacity='0.06'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23gd)'/><circle cx='200' cy='200' r='250' fill='%235BAD8F' fill-opacity='0.04'/><circle cx='1000' cy='600' r='200' fill='%234A90D9' fill-opacity='0.04'/><!-- Symboles monétaires flottants --><text x='50' y='160' font-size='90' font-family='Arial' fill='%235BAD8F' fill-opacity='0.10'>€</text><text x='180' y='320' font-size='70' font-family='Arial' fill='%234A90D9' fill-opacity='0.09'>$</text><text x='60' y='480' font-size='75' font-family='Arial' fill='%235BAD8F' fill-opacity='0.08'>£</text><text x='150' y='620' font-size='65' font-family='Arial' fill='%23C49A3C' fill-opacity='0.10'>¥</text><text x='50' y='750' font-size='55' font-family='Arial' fill='%234A90D9' fill-opacity='0.09'>₣</text><!-- Billet EUR principal --><rect x='380' y='80' width='460' height='200' rx='16' fill='%235BAD8F' fill-opacity='0.10' stroke='%235BAD8F' stroke-opacity='0.28' stroke-width='2'/><rect x='396' y='96' width='428' height='168' rx='10' fill='%235BAD8F' fill-opacity='0.05'/><text x='420' y='148' font-size='48' font-family='Arial' fill='%235BAD8F' fill-opacity='0.40'>€</text><text x='840' y='148' text-anchor='end' font-size='40' font-family='monospace' font-weight='bold' fill='%235BAD8F' fill-opacity='0.45'>1.00 EUR</text><text x='840' y='192' text-anchor='end' font-size='22' font-family='monospace' fill='%235BAD8F' fill-opacity='0.35'>= 655.96 XOF</text><text x='840' y='222' text-anchor='end' font-size='16' font-family='monospace' fill='%235BAD8F' fill-opacity='0.28'>= 1.085 USD</text><!-- Flèche échange centrale --><text x='600' y='330' text-anchor='middle' font-size='50' font-family='sans-serif' fill='%235BAD8F' fill-opacity='0.35'>⇄</text><!-- Billet XOF --><rect x='380' y='360' width='460' height='200' rx='16' fill='%234A90D9' fill-opacity='0.08' stroke='%234A90D9' stroke-opacity='0.22' stroke-width='2'/><text x='420' y='428' font-size='36' font-family='Arial' fill='%234A90D9' fill-opacity='0.38'>₣</text><text x='840' y='428' text-anchor='end' font-size='40' font-family='monospace' font-weight='bold' fill='%234A90D9' fill-opacity='0.40'>10000 XOF</text><text x='840' y='472' text-anchor='end' font-size='22' font-family='monospace' fill='%234A90D9' fill-opacity='0.32'>= 15.24 EUR</text><text x='840' y='504' text-anchor='end' font-size='16' font-family='monospace' fill='%234A90D9' fill-opacity='0.25'>= 16.54 USD</text><!-- Grille drapeaux devises --><text x='390' y='610' font-size='28'>🇪🇺</text><text x='440' y='610' font-size='28'>🇺🇸</text><text x='490' y='610' font-size='28'>🇬🇧</text><text x='540' y='610' font-size='28'>🇯🇵</text><text x='590' y='610' font-size='28'>🇨🇮</text><text x='640' y='610' font-size='28'>🇨🇭</text><text x='690' y='610' font-size='28'>🇲🇦</text><text x='740' y='610' font-size='28'>🇨🇳</text><text x='790' y='610' font-size='28'>🇸🇦</text><text x='840' y='610' font-size='28'>🇳🇬</text><text x='390' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>EUR</text><text x='440' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>USD</text><text x='490' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>GBP</text><text x='540' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>JPY</text><text x='590' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>XOF</text><text x='640' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>CHF</text><text x='690' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>MAD</text><text x='740' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>CNY</text><text x='790' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>SAR</text><text x='840' y='642' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.40'>NGN</text><!-- Symboles droite --><text x='960' y='200' font-size='80' font-family='Arial' fill='%23C49A3C' fill-opacity='0.10'>$</text><text x='1020' y='380' font-size='70' font-family='Arial' fill='%235BAD8F' fill-opacity='0.09'>€</text><text x='970' y='540' font-size='60' font-family='Arial' fill='%234A90D9' fill-opacity='0.09'>₿</text><text x='1050' y='680' font-size='55' font-family='Arial' fill='%23C49A3C' fill-opacity='0.08'>£</text></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE TEMPÉRATURE — Thermomètres, échelles, météo
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-temp {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><defs><linearGradient id='gt' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%234A90D9' stop-opacity='0.12'/><stop offset='50%25' stop-color='%235BAD8F' stop-opacity='0.08'/><stop offset='100%25' stop-color='%23D4845A' stop-opacity='0.12'/></linearGradient><linearGradient id='therm' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%234A90D9' stop-opacity='0.6'/><stop offset='60%25' stop-color='%235BAD8F' stop-opacity='0.5'/><stop offset='100%25' stop-color='%23D4845A' stop-opacity='0.6'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23gt)'/><!-- Grand thermomètre central --><rect x='560' y='60' width='80' height='560' rx='40' fill='none' stroke='%23D4845A' stroke-opacity='0.22' stroke-width='3'/><rect x='572' y='340' width='56' height='280' rx='28' fill='url(%23therm)' opacity='0.25'/><circle cx='600' cy='660' r='52' fill='%23D4845A' fill-opacity='0.18' stroke='%23D4845A' stroke-opacity='0.28' stroke-width='2.5'/><text x='600' y='668' text-anchor='middle' font-size='20' font-family='monospace' font-weight='bold' fill='%23D4845A' fill-opacity='0.60'>37°C</text><!-- Graduations gauche --><line x1='540' y1='100' x2='558' y2='100' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><line x1='548' y1='160' x2='558' y2='160' stroke='%23D4845A' stroke-opacity='0.20' stroke-width='1.5'/><line x1='540' y1='220' x2='558' y2='220' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><line x1='548' y1='280' x2='558' y2='280' stroke='%23D4845A' stroke-opacity='0.20' stroke-width='1.5'/><line x1='540' y1='340' x2='558' y2='340' stroke='%235BAD8F' stroke-opacity='0.35' stroke-width='2.5'/><line x1='548' y1='400' x2='558' y2='400' stroke='%235BAD8F' stroke-opacity='0.20' stroke-width='1.5'/><line x1='540' y1='460' x2='558' y2='460' stroke='%234A90D9' stroke-opacity='0.30' stroke-width='2'/><line x1='548' y1='520' x2='558' y2='520' stroke='%234A90D9' stroke-opacity='0.20' stroke-width='1.5'/><text x='530' y='104' text-anchor='end' font-size='12' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>100°</text><text x='530' y='224' text-anchor='end' font-size='12' font-family='monospace' fill='%23D4845A' fill-opacity='0.45'>50°</text><text x='530' y='344' text-anchor='end' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.50'>0°</text><text x='530' y='464' text-anchor='end' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>-50°</text><!-- Graduations droite --><line x1='642' y1='100' x2='660' y2='100' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><line x1='642' y1='220' x2='660' y2='220' stroke='%23D4845A' stroke-opacity='0.30' stroke-width='2'/><line x1='642' y1='340' x2='660' y2='340' stroke='%235BAD8F' stroke-opacity='0.35' stroke-width='2.5'/><line x1='642' y1='460' x2='660' y2='460' stroke='%234A90D9' stroke-opacity='0.30' stroke-width='2'/><text x='668' y='104' font-size='12' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>212°F</text><text x='668' y='224' font-size='12' font-family='monospace' fill='%23D4845A' fill-opacity='0.45'>122°F</text><text x='668' y='344' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.50'>32°F</text><text x='668' y='464' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>-58°F</text><!-- Tableau conversions gauche --><rect x='60' y='100' width='380' height='500' rx='20' fill='%234A90D9' fill-opacity='0.06' stroke='%234A90D9' stroke-opacity='0.18' stroke-width='1.5'/><text x='250' y='140' text-anchor='middle' font-size='16' font-family='Arial' font-weight='bold' fill='%234A90D9' fill-opacity='0.45'>Conversions types</text><rect x='80' y='160' width='340' height='36' rx='7' fill='%234A90D9' fill-opacity='0.10'/><text x='90' y='184' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>100°C  →  212.00°F</text><rect x='80' y='202' width='340' height='36' rx='7' fill='%234A90D9' fill-opacity='0.08'/><text x='90' y='226' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>100°C  →  373.15 K</text><rect x='80' y='244' width='340' height='36' rx='7' fill='%234A90D9' fill-opacity='0.10'/><text x='90' y='268' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>37°C   →   98.60°F</text><rect x='80' y='286' width='340' height='36' rx='7' fill='%235BAD8F' fill-opacity='0.10'/><text x='90' y='310' font-size='14' font-family='monospace' fill='%235BAD8F' fill-opacity='0.55'>0°C    →  273.15 K</text><rect x='80' y='328' width='340' height='36' rx='7' fill='%235BAD8F' fill-opacity='0.08'/><text x='90' y='352' font-size='14' font-family='monospace' fill='%235BAD8F' fill-opacity='0.50'>0°C    →   32.00°F</text><rect x='80' y='370' width='340' height='36' rx='7' fill='%234A90D9' fill-opacity='0.10'/><text x='90' y='394' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.55'>-40°C  →  -40.00°F</text><rect x='80' y='412' width='340' height='36' rx='7' fill='%234A90D9' fill-opacity='0.08'/><text x='90' y='436' font-size='14' font-family='monospace' fill='%234A90D9' fill-opacity='0.50'>-273°C →   0.15 K</text><rect x='80' y='454' width='340' height='36' rx='7' fill='%23D4845A' fill-opacity='0.10'/><text x='90' y='478' font-size='14' font-family='monospace' fill='%23D4845A' fill-opacity='0.55'>300°C  →  671.67°R</text><rect x='80' y='496' width='340' height='36' rx='7' fill='%23D4845A' fill-opacity='0.08'/><text x='90' y='520' font-size='14' font-family='monospace' fill='%23D4845A' fill-opacity='0.50'>100°C  →   80.00°Ré</text><!-- Tableau droite --><rect x='760' y='100' width='380' height='300' rx='20' fill='%23D4845A' fill-opacity='0.06' stroke='%23D4845A' stroke-opacity='0.18' stroke-width='1.5'/><text x='950' y='140' text-anchor='middle' font-size='16' font-family='Arial' font-weight='bold' fill='%23D4845A' fill-opacity='0.45'>8 échelles</text><text x='780' y='180' font-size='14' font-family='Arial' fill='%23D4845A' fill-opacity='0.50'>°C  Celsius</text><text x='780' y='212' font-size='14' font-family='Arial' fill='%23D4845A' fill-opacity='0.48'>°F  Fahrenheit</text><text x='780' y='244' font-size='14' font-family='Arial' fill='%234A90D9' fill-opacity='0.50'>K   Kelvin</text><text x='780' y='276' font-size='14' font-family='Arial' fill='%234A90D9' fill-opacity='0.48'>°R  Rankine</text><text x='960' y='180' font-size='14' font-family='Arial' fill='%235BAD8F' fill-opacity='0.48'>°Ré  Réaumur</text><text x='960' y='212' font-size='14' font-family='Arial' fill='%235BAD8F' fill-opacity='0.45'>°N   Newton</text><text x='960' y='244' font-size='14' font-family='Arial' fill='%23C49A3C' fill-opacity='0.48'>°Rø  Rømer</text><text x='960' y='276' font-size='14' font-family='Arial' fill='%23C49A3C' fill-opacity='0.45'>°De  Delisle</text><!-- Icônes météo --><text x='800' y='370' font-size='48'>☀️</text><text x='880' y='370' font-size='48'>🌡️</text><text x='960' y='370' font-size='48'>❄️</text><text x='1040' y='370' font-size='48'>🌊</text></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE HISTORIQUE — Timeline, entrées, graphe
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-hist {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><defs><linearGradient id='gh' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%238B7CC8' stop-opacity='0.08'/><stop offset='100%25' stop-color='%234A90D9' stop-opacity='0.05'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23gh)'/><!-- Ligne timeline verticale --><line x1='200' y1='60' x2='200' y2='740' stroke='%238B7CC8' stroke-opacity='0.20' stroke-width='3' stroke-dasharray='8,6'/><!-- Entrées historique --><circle cx='200' cy='120' r='12' fill='%234A90D9' fill-opacity='0.30' stroke='%234A90D9' stroke-opacity='0.40' stroke-width='2'/><rect x='228' y='96' width='400' height='48' rx='10' fill='%234A90D9' fill-opacity='0.08' stroke='%234A90D9' stroke-opacity='0.16' stroke-width='1'/><text x='244' y='116' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.45'>sin(45°) = 0.7071</text><text x='244' y='136' font-size='11' font-family='Arial' fill='%234A90D9' fill-opacity='0.35'>Calculatrice · 10:24</text><circle cx='200' cy='210' r='12' fill='%235BAD8F' fill-opacity='0.30' stroke='%235BAD8F' stroke-opacity='0.40' stroke-width='2'/><rect x='228' y='186' width='400' height='48' rx='10' fill='%235BAD8F' fill-opacity='0.08' stroke='%235BAD8F' stroke-opacity='0.16' stroke-width='1'/><text x='244' y='206' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.45'>10000 XOF → 15.24 EUR</text><text x='244' y='226' font-size='11' font-family='Arial' fill='%235BAD8F' fill-opacity='0.35'>Devises · 10:26</text><circle cx='200' cy='300' r='12' fill='%23D4845A' fill-opacity='0.30' stroke='%23D4845A' stroke-opacity='0.40' stroke-width='2'/><rect x='228' y='276' width='400' height='48' rx='10' fill='%23D4845A' fill-opacity='0.08' stroke='%23D4845A' stroke-opacity='0.16' stroke-width='1'/><text x='244' y='296' font-size='12' font-family='monospace' fill='%23D4845A' fill-opacity='0.45'>100°C → 212.00°F</text><text x='244' y='316' font-size='11' font-family='Arial' fill='%23D4845A' fill-opacity='0.35'>Température · 10:28</text><circle cx='200' cy='390' r='12' fill='%234A90D9' fill-opacity='0.30' stroke='%234A90D9' stroke-opacity='0.40' stroke-width='2'/><rect x='228' y='366' width='400' height='48' rx='10' fill='%234A90D9' fill-opacity='0.07' stroke='%234A90D9' stroke-opacity='0.14' stroke-width='1'/><text x='244' y='386' font-size='12' font-family='monospace' fill='%234A90D9' fill-opacity='0.40'>log(1000) = 3</text><text x='244' y='406' font-size='11' font-family='Arial' fill='%234A90D9' fill-opacity='0.30'>Calculatrice · 10:31</text><circle cx='200' cy='480' r='12' fill='%235BAD8F' fill-opacity='0.28' stroke='%235BAD8F' stroke-opacity='0.35' stroke-width='2'/><rect x='228' y='456' width='400' height='48' rx='10' fill='%235BAD8F' fill-opacity='0.06' stroke='%235BAD8F' stroke-opacity='0.12' stroke-width='1'/><text x='244' y='476' font-size='12' font-family='monospace' fill='%235BAD8F' fill-opacity='0.38'>500 EUR → 327575 XOF</text><text x='244' y='496' font-size='11' font-family='Arial' fill='%235BAD8F' fill-opacity='0.28'>Devises · 10:35</text><circle cx='200' cy='570' r='10' fill='%238B7CC8' fill-opacity='0.20' stroke='%238B7CC8' stroke-opacity='0.30' stroke-width='1.5'/><circle cx='200' cy='630' r='8' fill='%238B7CC8' fill-opacity='0.14' stroke='%238B7CC8' stroke-opacity='0.22' stroke-width='1'/><circle cx='200' cy='680' r='6' fill='%238B7CC8' fill-opacity='0.10' stroke='%238B7CC8' stroke-opacity='0.16' stroke-width='1'/><!-- Mini graphe barres droite --><rect x='720' y='100' width='420' height='320' rx='18' fill='%238B7CC8' fill-opacity='0.06' stroke='%238B7CC8' stroke-opacity='0.16' stroke-width='1.5'/><text x='930' y='135' text-anchor='middle' font-size='14' font-family='Arial' fill='%238B7CC8' fill-opacity='0.45'>Activité par module</text><line x1='750' y1='380' x2='1120' y2='380' stroke='%238B7CC8' stroke-opacity='0.18' stroke-width='1'/><rect x='780' y='260' width='60' height='120' rx='6' fill='%234A90D9' fill-opacity='0.22'/><rect x='860' y='300' width='60' height='80' rx='6' fill='%235BAD8F' fill-opacity='0.22'/><rect x='940' y='220' width='60' height='160' rx='6' fill='%23D4845A' fill-opacity='0.22'/><rect x='1020' y='310' width='60' height='70' rx='6' fill='%238B7CC8' fill-opacity='0.22'/><text x='810' y='398' text-anchor='middle' font-size='11' font-family='Arial' fill='%234A90D9' fill-opacity='0.45'>Calc</text><text x='890' y='398' text-anchor='middle' font-size='11' font-family='Arial' fill='%235BAD8F' fill-opacity='0.45'>Devises</text><text x='970' y='398' text-anchor='middle' font-size='11' font-family='Arial' fill='%23D4845A' fill-opacity='0.45'>Temp</text><text x='1050' y='398' text-anchor='middle' font-size='11' font-family='Arial' fill='%238B7CC8' fill-opacity='0.45'>Autres</text><!-- Icône loupe recherche --><circle cx='880' cy='550' r='40' fill='none' stroke='%238B7CC8' stroke-opacity='0.18' stroke-width='3'/><line x1='908' y1='578' x2='940' y2='610' stroke='%238B7CC8' stroke-opacity='0.18' stroke-width='3' stroke-linecap='round'/></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE PARAMÈTRES — Engrenages, sliders, toggles
+══════════════════════════════════════════════════════════════ */
+.axiome-bg-settings {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><defs><linearGradient id='gs' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236B8FA8' stop-opacity='0.10'/><stop offset='100%25' stop-color='%234A90D9' stop-opacity='0.06'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23gs)'/><!-- Grand engrenage gauche --><circle cx='160' cy='400' r='130' fill='none' stroke='%236B8FA8' stroke-opacity='0.15' stroke-width='3'/><circle cx='160' cy='400' r='80' fill='none' stroke='%236B8FA8' stroke-opacity='0.18' stroke-width='2'/><circle cx='160' cy='400' r='28' fill='%236B8FA8' fill-opacity='0.12' stroke='%236B8FA8' stroke-opacity='0.25' stroke-width='2'/><rect x='148' y='262' width='24' height='36' rx='6' fill='%236B8FA8' fill-opacity='0.18'/><rect x='148' y='502' width='24' height='36' rx='6' fill='%236B8FA8' fill-opacity='0.18'/><rect x='22' y='388' width='36' height='24' rx='6' fill='%236B8FA8' fill-opacity='0.18'/><rect x='262' y='388' width='36' height='24' rx='6' fill='%236B8FA8' fill-opacity='0.18'/><rect x='62' y='298' width='30' height='20' rx='5' fill='%236B8FA8' fill-opacity='0.15' transform='rotate(-45 77 308)'/><rect x='230' y='298' width='30' height='20' rx='5' fill='%236B8FA8' fill-opacity='0.15' transform='rotate(45 245 308)'/><rect x='62' y='478' width='30' height='20' rx='5' fill='%236B8FA8' fill-opacity='0.15' transform='rotate(45 77 488)'/><rect x='230' y='478' width='30' height='20' rx='5' fill='%236B8FA8' fill-opacity='0.15' transform='rotate(-45 245 488)'/><!-- Petit engrenage haut droite --><circle cx='1050' cy='180' r='80' fill='none' stroke='%234A90D9' stroke-opacity='0.13' stroke-width='2.5'/><circle cx='1050' cy='180' r='48' fill='none' stroke='%234A90D9' stroke-opacity='0.16' stroke-width='2'/><circle cx='1050' cy='180' r='18' fill='%234A90D9' fill-opacity='0.10' stroke='%234A90D9' stroke-opacity='0.20' stroke-width='1.5'/><rect x='1040' y='92' width='20' height='28' rx='5' fill='%234A90D9' fill-opacity='0.15'/><rect x='1040' y='260' width='20' height='28' rx='5' fill='%234A90D9' fill-opacity='0.15'/><rect x='962' y='170' width='28' height='20' rx='5' fill='%234A90D9' fill-opacity='0.15'/><rect x='1060' y='170' width='28' height='20' rx='5' fill='%234A90D9' fill-opacity='0.15'/><!-- Sliders de réglage --><rect x='420' y='120' width='560' height='50' rx='10' fill='%234A90D9' fill-opacity='0.06' stroke='%234A90D9' stroke-opacity='0.14' stroke-width='1'/><text x='430' y='150' font-size='14' font-family='Arial' fill='%234A90D9' fill-opacity='0.45'>Taille de police</text><rect x='780' y='134' width='180' height='22' rx='11' fill='%234A90D9' fill-opacity='0.12'/><rect x='780' y='134' width='100' height='22' rx='11' fill='%234A90D9' fill-opacity='0.25'/><circle cx='880' cy='145' r='13' fill='%234A90D9' fill-opacity='0.40' stroke='white' stroke-opacity='0.5' stroke-width='2'/><rect x='420' y='186' width='560' height='50' rx='10' fill='%235BAD8F' fill-opacity='0.06' stroke='%235BAD8F' stroke-opacity='0.14' stroke-width='1'/><text x='430' y='216' font-size='14' font-family='Arial' fill='%235BAD8F' fill-opacity='0.45'>Couleur accentuation</text><circle cx='800' cy='211' r='11' fill='%234A90D9' fill-opacity='0.55'/><circle cx='830' cy='211' r='11' fill='%235BAD8F' fill-opacity='0.55'/><circle cx='860' cy='211' r='11' fill='%238B7CC8' fill-opacity='0.55'/><circle cx='890' cy='211' r='11' fill='%23D4845A' fill-opacity='0.55'/><circle cx='920' cy='211' r='11' fill='%23C49A3C' fill-opacity='0.55'/><rect x='420' y='252' width='560' height='50' rx='10' fill='%236B8FA8' fill-opacity='0.06' stroke='%236B8FA8' stroke-opacity='0.14' stroke-width='1'/><text x='430' y='282' font-size='14' font-family='Arial' fill='%236B8FA8' fill-opacity='0.45'>Mode sombre</text><rect x='880' y='264' width='70' height='26' rx='13' fill='%236B8FA8' fill-opacity='0.20' stroke='%236B8FA8' stroke-opacity='0.25' stroke-width='1.5'/><circle cx='937' cy='277' r='11' fill='%236B8FA8' fill-opacity='0.50'/><rect x='420' y='318' width='560' height='50' rx='10' fill='%23D4845A' fill-opacity='0.06' stroke='%23D4845A' stroke-opacity='0.14' stroke-width='1'/><text x='430' y='348' font-size='14' font-family='Arial' fill='%23D4845A' fill-opacity='0.45'>Son des touches</text><rect x='880' y='330' width='70' height='26' rx='13' fill='%23D4845A' fill-opacity='0.15' stroke='%23D4845A' stroke-opacity='0.20' stroke-width='1.5'/><circle cx='893' cy='343' r='11' fill='%23D4845A' fill-opacity='0.35'/><rect x='420' y='384' width='560' height='50' rx='10' fill='%234A90D9' fill-opacity='0.05' stroke='%234A90D9' stroke-opacity='0.12' stroke-width='1'/><text x='430' y='414' font-size='14' font-family='Arial' fill='%234A90D9' fill-opacity='0.40'>Langue</text><rect x='800' y='396' width='160' height='26' rx='7' fill='%234A90D9' fill-opacity='0.12' stroke='%234A90D9' stroke-opacity='0.18' stroke-width='1'/><text x='880' y='415' text-anchor='middle' font-size='13' font-family='Arial' fill='%234A90D9' fill-opacity='0.45'>Français  ▼</text><!-- Engrenage bas gauche moyen --><circle cx='950' cy='640' r='60' fill='none' stroke='%235BAD8F' stroke-opacity='0.14' stroke-width='2'/><circle cx='950' cy='640' r='36' fill='none' stroke='%235BAD8F' stroke-opacity='0.18' stroke-width='1.5'/><circle cx='950' cy='640' r='14' fill='%235BAD8F' fill-opacity='0.10'/><rect x='942' y='572' width='16' height='24' rx='4' fill='%235BAD8F' fill-opacity='0.15'/><rect x='942' y='704' width='16' height='24' rx='4' fill='%235BAD8F' fill-opacity='0.15'/><rect x='882' y='632' width='24' height='16' rx='4' fill='%235BAD8F' fill-opacity='0.15'/><rect x='1004' y='632' width='24' height='16' rx='4' fill='%235BAD8F' fill-opacity='0.15'/></svg>");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ================================================================
+   TAUX EN TEMPS RÉEL — badge statut + bouton refresh
+================================================================ */
+.rate-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.rate-status {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+.rate-loading  { background: rgba(74,144,217,0.12); color: #2e6fad; }
+.rate-live     { background: rgba(91,173,143,0.14); color: #3a7a5c; }
+.rate-cache    { background: rgba(74,144,217,0.10); color: #2e6fad; }
+.rate-fallback { background: rgba(196,154,60,0.14); color: #8a6a10; }
+
+[data-theme="dark"] .rate-live    { color: #7de0b5; }
+[data-theme="dark"] .rate-cache   { color: #7ab8e8; }
+[data-theme="dark"] .rate-fallback{ color: #e0c060; }
+[data-theme="dark"] .rate-loading { color: #7ab8e8; }
+
+.btn-refresh-rates {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background var(--tr), color var(--tr);
+  white-space: nowrap;
+}
+.btn-refresh-rates:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ================================================================
+   PALETTE DOUCE — ajustements couleur-dot pour 8 swatches
+================================================================ */
+.color-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: border-color 0.2s, transform 0.15s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.color-dot:hover  { transform: scale(1.15); }
+.color-dot.active { border-color: var(--text); }
+
+/* ================================================================
+   POLICE ARIAL — surcharge globale sur tous les composants
+================================================================ */
+.calc-btn, .calc-mode-btn, .calc-grid-sci .calc-btn,
+.btn-convert, .btn-swap, .btn-back,
+.settings-label, .settings-sub, .settings-select,
+.sidebar-nav span, .logo-text, .page-title,
+.tool-card h3, .home-desc, .home-badge,
+input, select, button, label, p, h1, h2, h3, h4, span, div {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Seul l'écran de la calculatrice garde une police monospace pour les chiffres */
+.calc-result, .calc-expression, .screen-main, .screen-expr,
+.conv-result-value, .temp-result-val {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+
+/* ================================================================
+   TAILLE DE POLICE DYNAMIQUE
+   Les éléments texte utilisent em/inherit pour suivre
+   le font-size appliqué sur html/body par setFontSize()
+================================================================ */
+.settings-label       { font-size: 1em; }
+.settings-sub         { font-size: 0.82em; }
+.settings-section-title { font-size: 1.05em; }
+.page-title           { font-size: 1.25em; }
+.nav-label            { font-size: 0.75em; }
+.home-desc            { font-size: 1em; }
+.tool-card h3         { font-size: 1.1em; }
+.tool-card p          { font-size: 0.87em; }
+.conv-label           { font-size: 0.87em; }
+.popular-title        { font-size: 0.87em; }
+.hist-entry           { font-size: 0.87em; }
+.hist-meta            { font-size: 0.80em; }
+.btn-convert          { font-size: 1em; }
+.btn-back             { font-size: 0.87em; }
+.topbar h2            { font-size: 1.15em; }
+.sidebar-nav-item span { font-size: 0.93em; }
+.rate-status          { font-size: 0.75em; }
+.btn-refresh-rates    { font-size: 0.75em; }
+/* Paramètres selects et labels */
+.settings-select      { font-size: 0.87em; }
+
+/* ================================================================
+   CURSEUR CLIGNOTANT + FOCUS CLAVIER CALCULATRICE
+================================================================ */
+
+/* Curseur | qui clignote dans l'écran */
+.calc-cursor {
+  display: inline-block;
+  width: 2px;
+  margin-left: 3px;
+  color: var(--primary);
+  font-weight: 300;
+  animation: none;          /* inactif par défaut */
+  opacity: 0;
+  vertical-align: baseline;
+  font-size: 0.85em;
+  transition: opacity 0.15s;
+}
+
+/* Quand le clavier est actif → le curseur clignote */
+.calc-display.kb-active .calc-cursor {
+  animation: blink-cursor 1s step-end infinite;
+  opacity: 1;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Bordure lumineuse sur l'écran quand focus clavier */
+.calc-display {
+  cursor: pointer;
+  outline: none;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.calc-display.kb-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+/* Badge "⌨️ clavier actif" */
+.calc-kb-hint {
+  margin-left: auto;
+  font-size: 11px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.calc-display.kb-active .calc-kb-hint {
+  opacity: 1;
+}
+
+/* Petite animation pulse sur la bordure à l'activation */
+@keyframes pulse-border {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 35%, transparent); }
+  70%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent); }
+}
+
+.calc-display.kb-just-focused {
+  animation: pulse-border 0.5s ease-out;
+}
+
+
+/* ================================================================
+   SÉLECTEURS DE DEVISES AVEC DRAPEAUX — flag-select custom
+================================================================ */
+
+/* Conteneur global du sélecteur */
+.flag-select-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bouton visible : drapeau + nom + flèche */
+.flag-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--tr), box-shadow var(--tr);
+  user-select: none;
+  min-height: 44px;
+}
+.flag-select-trigger:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.flag-select-trigger.open {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+/* Drapeau affiché dans le bouton */
+.flag-select-flag {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Nom de la devise dans le bouton */
+.flag-select-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Flèche du bouton */
+.flag-select-arrow {
+  font-size: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.flag-select-trigger.open .flag-select-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown liste déroulante */
+.flag-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownIn 0.15s ease;
+}
+.flag-dropdown.open { display: block; }
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Champ de recherche dans le dropdown */
+.flag-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  outline: none;
+}
+.flag-search:focus { background: var(--card); }
+
+/* Liste scrollable des devises */
+.flag-list {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Scrollbar fine dans la liste */
+.flag-list::-webkit-scrollbar { width: 4px; }
+.flag-list::-webkit-scrollbar-track { background: transparent; }
+.flag-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Chaque option de devise */
+.flag-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background var(--tr);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+}
+.flag-option:last-child { border-bottom: none; }
+.flag-option:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.flag-option.selected {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+/* Drapeau dans la liste */
+.flag-option-flag {
+  font-size: 22px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Texte dans la liste */
+.flag-option-info { flex: 1; min-width: 0; }
+.flag-option-code {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.flag-option-name {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Résultat avec drapeaux */
+.devis-result-flags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+/* Responsive : dropdowns sur mobile */
+@media (max-width: 768px) {
+  .flag-dropdown { position: fixed; left: 10px; right: 10px; top: auto; width: auto; }
+  .flag-list { max-height: 200px; }
+  .flag-select-name { font-size: 12px; }
+  .flag-select-flag { font-size: 20px; }
+}
+
+@media (max-width: 480px) {
+  .flag-select-trigger { padding: 8px 10px; min-height: 40px; }
+  .flag-select-name { font-size: 11px; }
+  .flag-option { padding: 8px 10px; }
+  .flag-option-flag { font-size: 20px; }
+}
+
+
+/* ================================================================
+   IMAGES DE DRAPEAUX — flagcdn.com
+================================================================ */
+/* Image de drapeau dans les dropdowns et résultats */
+.flag-img {
+  border-radius: 3px;
+  object-fit: cover;
+  vertical-align: middle;
+  display: inline-block;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.20);
+}
+
+/* Drapeau dans le bouton trigger */
+.flag-select-flag .flag-img {
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+/* Drapeau dans la liste des options */
+.flag-option-flag .flag-img {
+  border-radius: 3px;
+}
+
+/* Drapeau dans les chips de conversion rapide */
+.popular-chip .flag-img {
+  border-radius: 2px;
+  vertical-align: middle;
+  margin: 0 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* Drapeau dans le résultat de conversion */
+.conv-result-value .flag-img,
+.conv-result-sub .flag-img,
+.rate-info .flag-img {
+  border-radius: 3px;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+
+.img-icone {
+    /* 1. On force une taille strictement identique (ici 48px de côté) */
+    width: 25px !important;
+    height: 25px !important;
+    
+    /* 2. LE SECRET : Empêche l'image d'être écrasée ou étirée */
+    object-fit: cover;
+    
+    /* 3. Centre le contenu si l'image d'origine n'était pas carrée */
+    object-position: center;
+    
+    /* 4. Pour obtenir les joli coins arrondis comme sur ta maquette */
+    border-radius: 10px; 
+    
+    /* Optionnel : assure un bon affichage en ligne si besoin */
+    display: inline-block;
+}
+
+.img-icon {
+    /* 1. On force une taille strictement identique (ici 48px de côté) */
+    width: 48px !important;
+    height: 48px !important;
+    
+    /* 2. LE SECRET : Empêche l'image d'être écrasée ou étirée */
+    object-fit: cover;
+    
+    /* 3. Centre le contenu si l'image d'origine n'était pas carrée */
+    object-position: center;
+    
+    /* 4. Pour obtenir les joli coins arrondis comme sur ta maquette */
+    border-radius: 10px; 
+    
+    /* Optionnel : assure un bon affichage en ligne si besoin */
+    display: inline-block;
+}
+.img-ico {
+    /* 1. On force une taille strictement identique (ici 48px de côté) */
+    width: 35px !important;
+    height: 35px !important;
+    
+    /* 2. LE SECRET : Empêche l'image d'être écrasée ou étirée */
+    object-fit: cover;
+    
+    /* 3. Centre le contenu si l'image d'origine n'était pas carrée */
+    object-position: center;
+    
+    /* 4. Pour obtenir les joli coins arrondis comme sur ta maquette */
+    border-radius: 10px; 
+    
+    /* Optionnel : assure un bon affichage en ligne si besoin */
+    display: inline-block;
+}
